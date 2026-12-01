@@ -1,7 +1,9 @@
 {
   "name": "SlangScript",
   "scopeName": "source.SlangScript",
-  "fileTypes": ["sl"],
+  "fileTypes": [
+    "sl"
+  ],
   "patterns": [
     {
       "include": "#comments"
@@ -47,8 +49,12 @@
     "types": {
       "patterns": [
         {
-          "name": "entity.name.type.SlangScript",
-          "match": "\\b(Obj|Nil|Bool|Num|Int|Float|Str|Seq|Tuple|Fn|Class)\\b"
+          "name": "support.type.builtin.SlangScript",
+          "match": "\b(Obj|Nil|Bool|Num|Int|Float|Str|Seq|Tuple|Fn|Class)\b"
+        },
+        {
+          "name": "support.class.module.SlangScript",
+          "match": "\b(File|Math|Debug|Gc|Perf)\b"
         }
       ]
     },
@@ -68,7 +74,11 @@
         },
         {
           "name": "keyword.operator.expression.SlangScript",
-          "match": "\\b(typeof|is|in|not|cwd|clock|log)\\b"
+          "match": "\b(is|in|not)\b"
+        },
+        {
+          "name": "support.function.builtin.SlangScript",
+          "match": "\b(typeof|cwd|clock|log)\b(?=\\s*\\()"
         },
         {
           "name": "keyword.operator.logical.SlangScript",
@@ -112,24 +122,24 @@
     "numbers": {
       "patterns": [
         {
-          "name": "constant.numeric.integer.SlangScript",
-          "match": "\\b[0-9]+\\b"
-        },
-        {
-          "name": "constant.numeric.float.SlangScript",
-          "match": "\\b[0-9]+\\.[0-9]+\\b"
-        },
-        {
           "name": "constant.numeric.hex.SlangScript",
-          "match": "\\b0x[0-9A-Fa-f]+\\b"
+          "match": "\b0[xX][0-9A-Fa-f]+\b"
         },
         {
           "name": "constant.numeric.binary.SlangScript",
-          "match": "\\b0b[01]+\\b"
+          "match": "\b0[bB][01]+\b"
         },
         {
           "name": "constant.numeric.octal.SlangScript",
-          "match": "\\b0o[0-7]+\\b"
+          "match": "\b0[oO][0-7]+\b"
+        },
+        {
+          "name": "constant.numeric.float.SlangScript",
+          "match": "\b[0-9]+\\.[0-9]+\b"
+        },
+        {
+          "name": "constant.numeric.integer.SlangScript",
+          "match": "\b[0-9]+\b"
         }
       ]
     },
@@ -142,7 +152,11 @@
           "patterns": [
             {
               "name": "constant.character.escape.SlangScript",
-              "match": "\\\\(u[0-9A-Fa-f]{4}|x[0-9A-Fa-f]{2}|[0-7]{1,3}|[bfnrt\"'\\\\])"
+              "match": "\\[frntvb\\\\\"'0]"
+            },
+            {
+              "name": "invalid.illegal.escape.SlangScript",
+              "match": "\\."
             }
           ]
         }
@@ -187,20 +201,36 @@
     "operators": {
       "patterns": [
         {
-          "name": "keyword.operator.arithmetic.SlangScript",
-          "match": "\\+|-|\\*|/|%|\\^"
-        },
-        {
-          "name": "keyword.operator.assignment.SlangScript",
-          "match": "=|->"
+          "name": "keyword.operator.spread.SlangScript",
+          "match": "\\.\\.\\.?"
         },
         {
           "name": "keyword.operator.comparison.SlangScript",
-          "match": "==|!=|<|>|<=|>="
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.SlangScript",
+          "match": "\\+=|-=|\\*=|/=|%="
+        },
+        {
+          "name": "keyword.operator.increment-decrement.SlangScript",
+          "match": "\\+\\+|--"
+        },
+        {
+          "name": "keyword.operator.lambda.SlangScript",
+          "match": "->"
+        },
+        {
+          "name": "keyword.operator.assignment.SlangScript",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.SlangScript",
+          "match": "\\+|-|\\*|/|%"
         },
         {
           "name": "keyword.operator.logical.SlangScript",
-          "match": "\\!|\\?|\\:"
+          "match": "!|\\?|:"
         }
       ]
     }

@@ -4,14 +4,10 @@
 " Latest Revision: 2025
 " File Types: .sl
 "
-" Note: Uses 'slangscript' filetype to avoid conflicts with Vim's built-in
-" S-Lang syntax file.
+" Note: Vim ships a syntax file for the unrelated S-Lang language under the same
+" 'slang' filetype. Loading this plugin overrides it. See INSTALL.md.
 "
-" Installation:
-" 1. Copy this file to ~/.config/nvim/syntax/ (Neovim) or ~/.vim/syntax/ (Vim)
-" 2. Add to your init.vim/init.lua or .vimrc:
-"    au BufRead,BufNewFile *.sl set filetype=slangscript
-" 3. Or use with a plugin manager like lazy.nvim, packer.nvim, etc.
+" Installation: see INSTALL.md
 " Quit when a syntax file was already loaded
 if exists("b:current_syntax")
   finish
@@ -29,7 +25,10 @@ syntax region slangComment start="//" end="$" contains=slangCommentAnnotation
 syntax keyword slangControlFlow if for else while ret print import from throw try catch skip break
 
 " Keywords - Expression Operators
-syntax keyword slangExpressionOp typeof is in not cwd clock log
+syntax keyword slangExpressionOp is in not
+
+" Builtin functions (vm.natives)
+syntax match slangBuiltinFn "\<\(typeof\|cwd\|clock\|log\)\>\ze\s*("
 
 " Keywords - Logical Operators
 syntax keyword slangLogicalOp or and
@@ -49,15 +48,18 @@ syntax keyword slangStorageModifier static
 " Types
 syntax keyword slangType Obj Nil Bool Num Int Float Str Seq Tuple Fn Class
 
+" Native modules
+syntax keyword slangModule File Math Debug Gc Perf
+
 " Constants
 syntax keyword slangConstant nil true false
 
 " Numbers
 syntax match slangNumber "\<[0-9]\+\>"
 syntax match slangFloat "\<[0-9]\+\.[0-9]\+\>"
-syntax match slangHex "\<0x[0-9A-Fa-f]\+\>"
-syntax match slangBinary "\<0b[01]\+\>"
-syntax match slangOctal "\<0o[0-7]\+\>"
+syntax match slangHex "\<0[xX][0-9A-Fa-f]\+\>"
+syntax match slangBinary "\<0[bB][01]\+\>"
+syntax match slangOctal "\<0[oO][0-7]\+\>"
 
 " Strings
 syntax region slangString start='"' end='"' contains=slangEscape
@@ -70,8 +72,7 @@ syntax match slangEscape "\\[bfnrt\"'\\]" contained
 syntax keyword slangSpecialVar this base error __file_path __module_name __name
 
 " Variables - Property Access
-syntax match slangProperty "\.\s*(\<len\>)"
-syntax match slangProperty "\.\s*(\<__name\>)"
+syntax match slangProperty "\.\s*\zs\<\(len\|__name\)\>"
 
 " Variables - Function Calls (before generic variable patterns)
 syntax match slangFunctionCall "\<\w\+\>\s*("me=e-1
@@ -89,7 +90,10 @@ syntax match slangTypeName "\<[A-Z][a-z]\w*\>"
 " Match arithmetic operators
 " Note: Division (/) uses negative lookahead (/)\@! to match '/' only when NOT followed by another '/'
 " This prevents matching '//' which is the comment start sequence
-syntax match slangArithmeticOp "[+\-*%^]"
+syntax match slangArithmeticOp "[+\-*%]"
+syntax match slangArithmeticOp "++\|--\|+=\|-=\|\*=\|%="
+syntax match slangArithmeticOp "/="
+syntax match slangRangeOp "\.\.\.\="
 syntax match slangArithmeticOp "\v/(/)\@!"
 
 " Operators - Assignment
@@ -125,6 +129,8 @@ highlight default link slangClassName Type
 highlight default link slangFunctionName Function
 
 highlight default link slangType Type
+highlight default link slangModule Type
+highlight default link slangBuiltinFn Function
 
 highlight default link slangConstant Boolean
 
@@ -136,6 +142,7 @@ highlight default link slangOctal Number
 
 highlight default link slangString String
 highlight default link slangEscape SpecialChar
+highlight default link slangInvalidEscape Error
 
 highlight default link slangSpecialVar Special
 highlight default link slangProperty Identifier
@@ -148,5 +155,6 @@ highlight default link slangArithmeticOp Operator
 highlight default link slangAssignmentOp Operator
 highlight default link slangComparisonOp Operator
 highlight default link slangLogicalSymbol Operator
+highlight default link slangRangeOp Operator
 
 let b:current_syntax = "slang"

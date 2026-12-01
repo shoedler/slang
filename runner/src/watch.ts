@@ -6,14 +6,14 @@ import { abort, debug, info, warn } from './utils.ts';
 /**
  * Watch for changes according to the given trigger in path and run the given action when triggered.
  * Handles debouncing and aborting previous runs.
- * @param path - Path to watch, can be a file or directory
+ * @param path - Path(s) to watch, each can be a file or directory
  * @param watchOptions - Options to pass to fs.watch
  * @param trigger - Function that determines if the action should be triggered, based on a file that changed
  * @param action - Action to perform when a file changes. Must return a promise that resolves when the action is complete.
  *                 First run is indicated by `triggerFilename` being undefined.
  */
 export const watch = (
-  path: PathLike,
+  path: PathLike | PathLike[],
   watchOptions: fs.WatchOptions,
   trigger: (filename: string) => boolean,
   action: (signal: AbortSignal, triggerFilename: string | undefined) => Promise<void>,
@@ -57,17 +57,22 @@ export const watch = (
   abortableAction(undefined);
 
   // Watch for changes
-  fs.watch(path, watchOptions, (_, filename) => {
-    if (!filename) {
-      return;
-    }
-
-    if (trigger(filename)) {
-      if (timeout) {
-        clearTimeout(timeout);
+  const paths = Array.isArray(path) ? path : [path];
+  for (const watchedPath of paths) {
+    // `recursive` makes fs.watch on a single file report no filename (at least on Windows), so drop it for files
+    const isFile = fs.statSync(watchedPath).isFile();
+    fs.watch(watchedPath, isFile ? { ...watchOptions, recursive: false } : watchOptions, (_, filename) => {
+      if (!filename) {
+        return;
       }
 
-      timeout = setTimeout(async () => await abortableAction(filename), 200);
-    }
-  });
+      if (trigger(filename)) {
+        if (timeout) {
+          clearTimeout(timeout);
+        }
+
+        timeout = setTimeout(async () => await abortableAction(filename), 200);
+      }
+    });
+  }
 };

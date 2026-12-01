@@ -1,0 +1,48 @@
+// Zed tasks — mirrors .vscode/tasks.json (+ runner/deno.json tasks). Run: alt-shift-t / "task: spawn"
+[
+  {
+    "label": "gcc-make-debug",
+    "command": "make OS=Windows_NT debug EXTRA_CFLAGS=-DSLANG_ENABLE_COLOR_OUTPUT",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "never",
+    "hide": "on_success"
+  },
+  {
+    "label": "gcc-make-release",
+    "command": "make OS=Windows_NT release EXTRA_CFLAGS=-DSLANG_ENABLE_COLOR_OUTPUT",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "gcc-make-clean",
+    "command": "make OS=Windows_NT clean",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "lint:comiledb:regen-compile-commands",
+    "command": "compiledb make OS=Windows_NT release",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "lint:clang-tidy:fix-includes",
+    "command": "clang-tidy -checks='-*,misc-include-cleaner' -fix -fix-errors -p=./compile_commands.json -header-filter='./*.h' ./*.h ./*.c",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "lint:clang-tidy:codestyle",
+    "command": "clang-tidy -checks='-*,clang-analyzer-*,google-,readability-*,-clang-analyzer-security.insecureAPI.*' --config='{CheckOptions: [{key: readability-identifier-length.MinimumVariableNameLength, value: 2}, {key: readability-identifier-length.MinimumParameterNameLength, value: 2}]}' -p=./compile_commands.json -header-filter='./*.h' ./*.h ./*.c",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  { "label": "deno: test", "command": "deno task test", "cwd": "$ZED_WORKTREE_ROOT/runner" },
+  { "label": "deno: watch-test", "command": "deno task watch-test", "cwd": "$ZED_WORKTREE_ROOT/runner" },
+  { "label": "deno: sample", "command": "deno task sample", "cwd": "$ZED_WORKTREE_ROOT/runner" },
+  { "label": "deno: watch (sample.sl)", "command": "deno task watch", "cwd": "$ZED_WORKTREE_ROOT/runner" },
+  { "label": "deno: watch (current file)", "command": "deno task watch \"$ZED_FILE\"", "cwd": "$ZED_WORKTREE_ROOT/runner" },
+  { "label": "deno: bench", "command": "deno task bench", "cwd": "$ZED_WORKTREE_ROOT/runner" }
+]

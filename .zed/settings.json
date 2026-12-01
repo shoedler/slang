@@ -1,0 +1,24 @@
+// Zed project settings — mirrors .vscode/settings.json + c_cpp_properties.json
+{
+  "lsp": {
+    // MSYS2 clangd targets mingw (same headers as the gcc toolchain); flags come from .clangd
+    "clangd": {
+      "binary": {
+        "path": "C:\\Projects\\.dev\\msys64\\ucrt64\\bin\\clangd.exe",
+        "arguments": ["--header-insertion=never"]
+      }
+    },
+    // Deno LSP for runner/ (the only TypeScript in this repo)
+    "deno": {
+      "settings": { "deno": { "enable": true } }
+    }
+  },
+  "languages": {
+    // formatting via clangd + .clang-format
+    "C": { "format_on_save": "on", "formatter": "language_server" },
+    "TypeScript": {
+      "language_servers": ["deno", "!typescript-language-server", "!vtsls", "!eslint"],
+      "formatter": "language_server"
+    }
+  }
+}

@@ -22,3 +22,7 @@ node_modules/
 
 # C dependencies
 .deps/
+
+# Zed extension: generated from grammar.js by syntax/zed-slang-syntax/install-local.sh
+syntax/zed-slang-syntax/grammar/src/
+syntax/zed-slang-syntax/grammar/*.wasm

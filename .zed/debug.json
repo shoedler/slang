@@ -1,0 +1,77 @@
+// Zed debug scenarios — mirrors .vscode/launch.json (cppdbg/gdb -> Zed's GDB DAP adapter). Run: F5 / "debugger: start"
+[
+  {
+    "label": "Debug: Run Sample",
+    "adapter": "GDB",
+    "request": "launch",
+    "gdb_path": "C:/Projects/.dev/msys64/ucrt64/bin/gdb.exe",
+    "program": "$ZED_WORKTREE_ROOT/bin/x64/debug/slang.exe",
+    "args": ["run", "$ZED_WORKTREE_ROOT/sample.sl"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "env": { "MIMALLOC_SHOW_ERRORS": "1" },
+    "build": "gcc-make-debug"
+  },
+  {
+    "label": "Debug: Run Sample (Old Compiler)",
+    "adapter": "GDB",
+    "request": "launch",
+    "gdb_path": "C:/Projects/.dev/msys64/ucrt64/bin/gdb.exe",
+    "program": "$ZED_WORKTREE_ROOT/bin/x64/debug/slang.exe",
+    "args": ["run-old", "$ZED_WORKTREE_ROOT/sample.sl"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "env": { "MIMALLOC_SHOW_ERRORS": "1" },
+    "build": "gcc-make-debug"
+  },
+  {
+    "label": "Debug: Run Current File",
+    "adapter": "GDB",
+    "request": "launch",
+    "gdb_path": "C:/Projects/.dev/msys64/ucrt64/bin/gdb.exe",
+    "program": "$ZED_WORKTREE_ROOT/bin/x64/debug/slang.exe",
+    "args": ["run", "$ZED_FILE"],
+    "cwd": "$ZED_DIRNAME",
+    "env": { "MIMALLOC_SHOW_ERRORS": "1" },
+    "build": "gcc-make-debug"
+  },
+  {
+    "label": "Debug: REPL",
+    "adapter": "GDB",
+    "request": "launch",
+    "gdb_path": "C:/Projects/.dev/msys64/ucrt64/bin/gdb.exe",
+    "program": "$ZED_WORKTREE_ROOT/bin/x64/debug/slang.exe",
+    "args": ["repl"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "gcc-make-debug"
+  },
+  {
+    "label": "Release: Run Sample",
+    "adapter": "GDB",
+    "request": "launch",
+    "gdb_path": "C:/Projects/.dev/msys64/ucrt64/bin/gdb.exe",
+    "program": "$ZED_WORKTREE_ROOT/bin/x64/release/slang.exe",
+    "args": ["run", "$ZED_WORKTREE_ROOT/sample.sl"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "gcc-make-release"
+  },
+  {
+    "label": "Release: Run Sample (Old Compiler)",
+    "adapter": "GDB",
+    "request": "launch",
+    "gdb_path": "C:/Projects/.dev/msys64/ucrt64/bin/gdb.exe",
+    "program": "$ZED_WORKTREE_ROOT/bin/x64/release/slang.exe",
+    "args": ["run-old", "$ZED_WORKTREE_ROOT/sample.sl"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "gcc-make-release"
+  },
+  {
+    "label": "Debug: Run Sample (Unix)",
+    "adapter": "GDB",
+    "request": "launch",
+    "gdb_path": "/usr/bin/gdb",
+    "program": "$ZED_WORKTREE_ROOT/bin/x64/debug/slang",
+    "args": ["run", "$ZED_WORKTREE_ROOT/sample.sl"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "env": { "MIMALLOC_SHOW_ERRORS": "1" },
+    "build": "gcc-make-debug"
+  }
+]

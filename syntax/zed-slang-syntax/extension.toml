@@ -1,0 +1,16 @@
+id = "slanglang"
+name = "slang"
+description = "slang (github.com/shoedler/slang): word-based syntax highlighting, bracket matching and indentation for slang (.sl) files."
+version = "0.2.0"
+schema_version = 1
+authors = ["shoedler"]
+repository = "https://github.com/shoedler/slang"
+
+# Zed only highlights via tree-sitter. grammar/ is a token-only grammar (words, strings, numbers, brackets) - no parser
+# to keep in sync, only the keyword list. Local install only: run install-local.sh, which generates the parser from
+# grammar.js and puts the compiled wasm into the installed extension (generated files are gitignored).
+# Zed requires the fields below, but only reads them when building from the repo, which it never does here.
+[grammars.slangscript]
+repository = "https://github.com/shoedler/slang"
+rev = "main"
+path = "syntax/zed-slang-syntax/grammar"

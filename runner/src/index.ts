@@ -1,3 +1,4 @@
+import path from 'node:path';
 import process from 'node:process';
 import { runBenchmarks, serveResults } from './bench.ts';
 import {
@@ -58,7 +59,8 @@ const hint = [
   '    - no-build      Skip building the project (default is to build)',
   '    - no-stress     Run tests without stressing the GC (default is to stress GC)',
   '    - <pattern>     Run tests that match the regex pattern',
-  '  - watch-sample    Watch sample file (sample.sl)',
+  '  - watch           Watch a slang file, rebuild on .c/.h changes, rerun on file changes',
+  '    - <path>        File to watch (default is sample.sl)',
   '  - watch-test      Watch test files',
   '    - no-parallel   Run tests sequentially (default is parallel)',
   '    - no-stress     Run tests without stressing the GC (default is to stress GC)',
@@ -165,13 +167,16 @@ switch (cmd) {
     separator();
     break;
   }
-  case 'watch-sample': {
+  case 'watch': {
     const config = SlangBuildConfigs.Release;
-    const sampleFilePath = SlangPaths.SampleFile;
+    const filePathArg = options.pop();
     validateOptions();
 
+    const sampleFilePath = filePathArg ? path.resolve(filePathArg) : SlangPaths.SampleFile;
+    const isInProject = !path.relative(SLANG_PROJ_DIR, sampleFilePath).startsWith('..');
+
     watch(
-      SLANG_PROJ_DIR,
+      isInProject ? SLANG_PROJ_DIR : [SLANG_PROJ_DIR, sampleFilePath],
       { recursive: true },
       (filename: string) => filename.endsWith('.c') || filename.endsWith('.h') || sampleFilePath.endsWith(filename),
       async (signal, triggerFilename) => {

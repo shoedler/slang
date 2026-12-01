@@ -22,8 +22,8 @@
     "watch-test": {
       "command": "deno run -A src/index.ts watch-test"
     },
-    "watch-sample": {
-      "command": "deno run -A src/index.ts watch-sample"
+    "watch": {
+      "command": "deno run -A src/index.ts watch"
     }
   },
   "imports": {
